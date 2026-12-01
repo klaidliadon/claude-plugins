@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+bin=$(command -v ridl-lsp || true)
+if [ -z "$bin" ] && command -v go >/dev/null 2>&1; then
+	candidate="$(go env GOPATH)/bin/ridl-lsp"
+	[ -x "$candidate" ] && bin=$candidate
+fi
+if [ -z "$bin" ]; then
+	echo "ridl-lsp-run: ridl-lsp not found on PATH or in GOPATH/bin" >&2
+	exit 1
+fi
+exec "$bin" "$@"

@@ -1,13 +1,13 @@
 {
   "name": "ridl-lsp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "RIDL language server for .ridl schema files",
   "author": {
     "name": "webrpc"
   },
   "lspServers": {
     "ridl": {
-      "command": "/Users/aguerrieri/Library/go/bin/ridl-lsp",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/ridl-lsp-run",
       "args": [],
       "extensionToLanguage": {
         ".ridl": "ridl"
