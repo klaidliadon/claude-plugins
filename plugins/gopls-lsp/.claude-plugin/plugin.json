@@ -1,0 +1,17 @@
+{
+  "name": "gopls-lsp",
+  "version": "1.0.0",
+  "description": "Go language server shared across sessions through one gopls daemon (-remote=auto)",
+  "author": {
+    "name": "klaidliadon"
+  },
+  "lspServers": {
+    "gopls": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/gopls-remote",
+      "extensionToLanguage": {
+        ".go": "go"
+      },
+      "transport": "stdio"
+    }
+  }
+}

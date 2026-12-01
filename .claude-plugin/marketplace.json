@@ -18,6 +18,12 @@
       "category": "development"
     },
     {
+      "name": "gopls-lsp",
+      "description": "Go language server shared across sessions through one gopls daemon",
+      "source": "./plugins/gopls-lsp",
+      "category": "development"
+    },
+    {
       "name": "codex-review",
       "description": "Run a Codex code review against a GitHub PR (async, in a throwaway worktree), specific files, or the local working tree.",
       "source": "./plugins/codex-review",
