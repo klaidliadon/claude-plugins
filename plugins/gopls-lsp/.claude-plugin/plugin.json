@@ -7,8 +7,7 @@
   },
   "lspServers": {
     "gopls": {
-      "command": "/Users/aguerrieri/Library/go/bin/gopls",
-      "args": ["-remote=auto"],
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/gopls-remote",
       "extensionToLanguage": {
         ".go": "go"
       },

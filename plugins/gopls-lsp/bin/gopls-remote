@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+gopls=$(command -v gopls || true)
+if [ -z "$gopls" ] && command -v go >/dev/null 2>&1; then
+	candidate="$(go env GOPATH)/bin/gopls"
+	[ -x "$candidate" ] && gopls=$candidate
+fi
+if [ -z "$gopls" ]; then
+	echo "gopls-remote: gopls not found on PATH or in \$(go env GOPATH)/bin; install it with: go install golang.org/x/tools/gopls@latest" >&2
+	exit 1
+fi
+exec "$gopls" -remote=auto "$@"
