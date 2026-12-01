@@ -7,6 +7,10 @@ description: Go style conventions to apply when writing, refactoring, or reviewi
 
 Uber Go style guide as baseline. These are the cross-project Go conventions confirmed by explicit feedback, and this is their canonical home. A repo-local CLAUDE.md still wins where it applies.
 
+## Navigation
+
+Go symbols go through the `LSP` tool, not `rg` (when no Go LSP server is configured, fall back to `rg` plus reading the imports): `findReferences` for every caller before changing a signature, `goToDefinition`, `goToImplementation` for interface satisfiers, `incomingCalls` for call chains. `rg` misses aliased imports and matches same-named symbols in other packages. Rename with `gopls rename -w path/file.go:line:col NewName`, which rewrites every reference type-correctly. `rg` stays right for strings, comments, SQL and non-Go files.
+
 ## Type design
 
 Stateful → type with methods. Stateless → free function. Don't pretend either way.

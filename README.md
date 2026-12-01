@@ -11,6 +11,7 @@ Personal Claude Code plugin marketplace.
 - **gh-workflow**: authoring GitHub PRs and issues, the gated review pipeline, chained-PR merge order, and code-review output.
 - **git-cleanup**: audit local branches and worktrees against GitHub PR state, auto-clean safe ones, prompt on the rest, with `--all` sweep across `~/Workspace` and `--dry-run`. Slash command: `/git-cleanup`.
 - **go-style**: Go style conventions.
+- **gopls-lsp**: Go language server shared across sessions through one `gopls -remote=auto` daemon, instead of one gopls per session. Replaces `gopls-lsp@claude-plugins-official`; disable that one.
 - **land-pr**: drive an open GitHub PR until it is actually merged: rebase, green CI, address human and bot reviews, poll, merge. Slash command: `/land-pr`.
 - **ridl-lsp**: RIDL language server for `.ridl` schema files.
 - **service-skeleton**: Go backend service layout and where new code belongs.
