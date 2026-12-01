@@ -102,6 +102,35 @@ decision or change you want. This is what a reader skims to decide if it's their
 - A proposal names its judgment calls as **Open questions** so the maintainer can decide, rather than burying or pre-deciding them.
 - `Closes #N` / `Refs #N` when the issue relates to an existing one.
 
+### Parent issue and sub-issues
+
+When the work splits into several pieces, file one parent issue and one sub-issue per piece. The parent tells the story, and each sub-issue is a unit someone can pick up cold.
+
+- **The parent carries the story:** the problem, why the obvious fix fails, the end state, the ordered list of sub-issues, and a link to the plan. Evidence and review history stay in the plan.
+- **Each sub-issue stands alone** for someone who never opens the plan:
+  - a context paragraph: why this work exists and what breaks without it
+  - the scope
+  - a done-when written as a runnable probe, log query, or test
+  - its dependencies, as links to sibling issues
+
+  A scope of "Step 2a" or "see plan" fails.
+- **Get approval before filing.** Show the user the breakdown (titles, owner, done-when) and confirm the target tracker and parent first. File nothing until they agree.
+
+A public service whose hostnames should only serve webhook paths, before and after:
+
+```markdown
+<!-- before -->
+Title: Step 2a: CI hostname behind access gate
+Scope: Step 2a. See plan.
+
+<!-- after -->
+Title: Add a token-gated hostname for CI traffic
+Context: CI runs outside the VPN, so it cannot reach the internal webhook host. Without a gated public hostname, CI deploy hooks fail and the pipeline cannot report back.
+Scope: Create ci-hooks.example.com, route it to the webhook paths only, and require the CI token header.
+Done when: `curl -s -o /dev/null -w '%{http_code}' https://ci-hooks.example.com/hooks/build` prints 403 without the token header and 200 with it.
+Depends on: #<sibling issue that exposes the webhook paths>
+```
+
 ## Spec / plan branches: push, don't PR
 
 When the deliverable is a doc, spec, or plan landing on a `docs/...` or `spec/...` branch, push the branch and surface the branch + file URL in chat, then stop. Don't `gh pr create` unprompted: a PR forces review machinery (bots, approvals, conflicts) onto a doc that's still iterating. The PR is opt-in; if one is wanted, it'll be asked for.
