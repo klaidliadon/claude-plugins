@@ -1,6 +1,6 @@
 ---
 name: gh-workflow
-description: Use when authoring, revising, or tightening a GitHub pull request or issue body (including asks to write it "in human", clearer, or shorter), composing a bug report or proposal issue, deciding whether a PR is ready to open, working through the review pipeline that gates opening a PR, formatting code-review findings, formatting a reply to a review comment or resolving its thread via gh api (land-pr owns the review loop itself), or coordinating chained/dependent PRs that have a required merge or deploy order.
+description: Use when authoring, revising, or tightening a GitHub pull request or issue body (including asks to write it "in human", clearer, or shorter), composing a bug report or proposal issue, deciding whether a PR is ready to open, working through the review pipeline that gates opening a PR, formatting code-review findings, writing a review or review comment that suggests a different direction on a PR, formatting a reply to a review comment or resolving its thread via gh api (land-pr owns the review loop itself), or coordinating chained/dependent PRs that have a required merge or deploy order.
 ---
 
 # gh-workflow
@@ -198,6 +198,25 @@ When a change spans multiple PRs with a required merge/deploy order (a stack, or
   - **Inline comments:** anything pinpointable to file+line(s). Use ` ```suggestion ` blocks when the fix is concrete code so the author can apply with one click.
 
 What to look for: for Go diffs, load the `go-style` skill, which carries the review checklist.
+
+### Direction reviews
+
+A review that proposes a different shape, rather than reporting defects, is written as a short argument:
+
+- **Verdict and ask first:** whether the direction is right and what to change before merging.
+- **One short paragraph per proposed change**, with the fewest reasons that make the case, one when one is enough.
+- **No mechanism in the body:** no file paths, line numbers or code walk-throughs. Inline comments carry those, with a ` ```suggestion ` block where the fix is one line.
+- **A future benefit gets one line** at the end, naming the concrete thing it makes easy.
+
+The research behind the review stays in private notes until the author asks for it.
+
+This:
+
+> **The fallback puts a transition into the shared library.** A request without a tenant header falls back to the default tenant only because two callers still omit it: the batch importer (`importer/run.go:88`) and the legacy webhook adapter (`webhooks/legacy.go:41`). Every other caller sets it. …
+
+Becomes:
+
+> Let's drop the fallback and set the tenant at the source, in the importer and the legacy webhook adapter. Otherwise the library treats a missing tenant as both invalid and default, and removing the fallback later takes a release in every consumer.
 
 ## Author-side: handling review comments
 
