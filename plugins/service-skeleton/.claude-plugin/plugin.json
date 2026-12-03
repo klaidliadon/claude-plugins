@@ -1,6 +1,6 @@
 {
   "name": "service-skeleton",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Go backend service layout: apps/<svc>/ cmd, config, data, domain, rpc, tests plus a root pkg/, patterns, and anti-patterns.",
   "author": {
     "name": "klaidliadon"
