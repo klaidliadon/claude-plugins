@@ -1,6 +1,6 @@
 # The Written Register
 
-How Alex structures written artifacts when he writes them himself. Derived from 200 pre-2026 PR and issue bodies across `0xsequence/*`, `webrpc`, and `goware`, written before an agent drafted them.
+How Alex structures written artifacts when he writes them himself. Derived from 200 pre-2026 PR and issue bodies across a former employer's repos, `webrpc`, and `goware`, written before an agent drafted them.
 
 This is the counterpart to the `comms` skill, which owns the same thing for Slack. Use this when drafting a PR body, an issue, a commit body, or a design doc that goes out under his name.
 
@@ -59,4 +59,4 @@ Do not enforce a word cap. A 27-word causal sentence followed by a 4-word one is
 
 ## What the corpus does not license
 
-The 0xsequence repos had no PR template, so the near-absence of headings reflects what was asked for, not a stated preference. Where `gh-workflow` or a template requires headings, fill them.
+Those employer repos had no PR template, so the near-absence of headings reflects what was asked for, not a stated preference. Where `gh-workflow` or a template requires headings, fill them.
