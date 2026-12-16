@@ -82,6 +82,12 @@
       "description": "Tiered subagent chain: a cheap scout maps the code, a planner writes the plan, a critic attacks it, sonnet implements the well-specified tasks.",
       "source": "./plugins/subagents",
       "category": "workflow"
+    },
+    {
+      "name": "self-review",
+      "description": "Periodic review of your own Claude Code transcripts: find repeated asks, corrections and friction, and propose rule, hook and skill fixes.",
+      "source": "./plugins/self-review",
+      "category": "productivity"
     }
   ]
 }

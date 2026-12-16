@@ -14,6 +14,7 @@ Personal Claude Code plugin marketplace.
 - **gopls-lsp**: Go language server shared across sessions through one `gopls -remote=auto` daemon, instead of one gopls per session. Replaces `gopls-lsp@claude-plugins-official`; disable that one.
 - **land-pr**: drive an open GitHub PR until it is actually merged: rebase, green CI, address human and bot reviews, poll, merge. Slash command: `/land-pr`.
 - **ridl-lsp**: RIDL language server for `.ridl` schema files.
+- **self-review**: periodic review of your own Claude Code transcripts: find repeated asks, corrections and friction, and propose rule, hook and skill fixes.
 - **service-skeleton**: Go backend service layout and where new code belongs.
 - **subagents**: a tiered subagent chain. A haiku `scout` maps the code, an opus planner writes the plan, an opus `critic` attacks it, sonnet implements the well-specified tasks, and the run stops at a reviewed diff. Slash command: `/subagents:implement`.
 - **writing-for-humans**: the house standard for human-facing prose, on two axes: readability and voice.
@@ -26,6 +27,7 @@ In Claude Code:
 /plugin marketplace add klaidliadon/claude-plugins
 /plugin install git-cleanup@klaidliadon
 /plugin install ridl-lsp@klaidliadon
+/plugin install self-review@klaidliadon
 ```
 
 Updates: `/plugin marketplace update klaidliadon`.
