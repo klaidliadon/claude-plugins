@@ -1,0 +1,8 @@
+{
+  "name": "self-review",
+  "version": "0.1.0",
+  "description": "Review your own Claude Code transcripts for repeated asks, corrections and friction, and propose rule, hook and skill fixes.",
+  "author": {
+    "name": "klaidliadon"
+  }
+}
