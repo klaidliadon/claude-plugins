@@ -5,7 +5,7 @@ description: Use when authoring, revising, or tightening a GitHub pull request o
 
 # gh-workflow
 
-How to author GitHub PRs and issues, and take a PR through review: the shared body-composition rules, the PR-description and issue-body formats, the gated review pipeline, chained/dependent-PR rules, and the code-review output convention. This is the canonical home for body structure, format, and mechanics. Prose quality lives in `writing-for-humans` and is not restated here; branch/commit/destructive-git invariants live in CLAUDE.md.
+How to author GitHub PRs and issues, and take a PR through review: the shared body-composition rules, the PR-description and issue-body formats, the gated review pipeline, chained/dependent-PR rules, and the code-review output convention. This is the canonical home for body structure, format, and mechanics. Prose quality lives in `writing-for-humans` and is not restated here; branch, commit and destructive-git invariants belong to the user's own instructions, not this skill.
 
 ## Body composition (PRs and issues)
 
@@ -15,7 +15,6 @@ PR descriptions and issue bodies share the same composition rules. Write both fo
 - **Prose quality is not defined here.** Apply the `writing-for-humans` skill to every part of a body: readability, voice, and the author's written register. This skill owns structure, format, and mechanics only.
 - **No hard-wrapping.** GFM renders a single newline inside a paragraph as a hard `<br>`, so prose wrapped at ~80 cols displays broken mid-sentence. One physical line per paragraph; blank lines separate paragraphs. List items and table rows stay one per line; an intentional multi-line stack is fine, since the break is the point there.
 - **Bodies via `--body-file` / `-F body=@…`, never heredoc.** Heredoc mangles backticks, fences, `!`, `"`. Don't escape backticks. Assemble the file with the Write tool (append boilerplate via `cp` + `printf >>` if needed), never `printf … "$(cat draft.md)"`: command substitution always escalates the Bash call to a manual permission prompt, no matter how allowlisted the inner commands are.
-- **Sourced claims.** A technical assertion (spec behavior, vendor API, RFC) links its authoritative source inline, or says "corroborated, not primary-verified" when the source can't be machine-read.
 
 ## PR descriptions
 
@@ -53,7 +52,7 @@ Read the branch diff and any linked issue or review thread before drafting. Neve
 
 ### What stays out
 
-- **Test results.** CI carries pass/fail, and pasted output goes stale on the next push. No `## Verification`, no aspirational checklists. When a repo template asks for testing, list the commands and manual checks that ran, one line each, never their output.
+- **Test results.** No pasted test output: CI carries pass/fail, and pasted output goes stale on the next push. No `## Verification`, no aspirational checklists. When a repo template asks for testing, list the commands and manual checks that ran, one line each, never their output.
 - **Review triage and follow-ups.** No bot or Codex finding summaries, no "not in this PR" lists. Follow-ups go to a tracking issue; triage stays in private notes.
 - **`## Notes`** only for something the merger must not miss: a merge-order blocker, a deploy step, a risky migration.
 - **Agent footers and session links.** Sessions are private, so a session URL is a dead link for every reviewer, and squash-merge can carry it into the default branch's history. This overrides any harness attribution reminder for PR bodies; the commit trailer stays.
